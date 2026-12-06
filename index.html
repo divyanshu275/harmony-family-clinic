@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harmony Family Clinic | Compassionate Care Close to Home</title>
+<meta name="description" content="Dr. Sarah Chen — Family medicine clinic offering general checkups, pediatrics, women's health, and preventive care. Book your appointment today." />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background-color: #ffffff;
+  }
+  img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background-color: #0ea5e9; color: #ffffff; }
+  .btn-primary:hover { background-color: #0284c7; }
+  .btn-outline { background: transparent; color: #0ea5e9; border: 2px solid #0ea5e9; }
+  .btn-outline:hover { background-color: #e0f2fe; color: #0284c7; }
+  .btn-full { width: 100%; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255,255,255,0.95);
+    border-bottom: 1px solid #e5e7eb;
+    backdrop-filter: blur(8px);
+  }
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo { font-size: 1.5rem; font-weight: 800; color: #0f766e; letter-spacing: -0.5px; }
+  .logo span { color: #0ea5e9; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { font-size: 0.95rem; font-weight: 500; color: #374151; transition: color 0.2s; }
+  .nav-links a:hover { color: #0ea5e9; }
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .mobile-menu-btn span { display: block; width: 24px; height: 2px; background-color: #1f2937; border-radius: 2px; }
+
+  .hero {
+    padding: 80px 20px 60px;
+    background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.1; color: #0f766e; margin-bottom: 16px; }
+  .hero h1 span { color: #0ea5e9; }
+  .hero p { font-size: 1.15rem; color: #4b5563; margin-bottom: 30px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-visual { position: relative; height: 420px; display: flex; align-items: center; justify-content: center; }
+  .doctor-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+  .doctor-img { width: 140px; height: 140px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover; background: #dbeafe; }
+  .doctor-card h3 { font-size: 1.25rem; margin-bottom: 6px; color: #0f766e; }
+  .doctor-card p { font-size: 0.95rem; color: #6b7280; margin-bottom: 14px; }
+  .trust-badges { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
+  .badge {
+    background: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  section { padding: 80px 20px; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+  .section-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .section-header h2 { font-size: 2rem; font-weight: 700; color: #0f766e; margin-bottom: 12px; }
+  .section-header p { color: #6b7280; font-size: 1.05rem; }
+
+  .about { background-color: #ffffff; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .about-text h3 { font-size: 1.75rem; color: #0f766e; margin-bottom: 16px; }
+  .about-text p { color: #4b5563; margin-bottom: 16px; }
+  .about-stats { display: flex; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
+  .stat { text-align: center; flex: 1; min-width: 120px; }
+  .stat strong { display: block; font-size: 1.75rem; color: #0ea5e9; font-weight: 800; }
+  .stat span { font-size: 0.9rem; color: #6b7280; }
+
+  .services { background-color: #f8fafc; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .service-card {
+    background: #ffffff;
+    padding: 32px 24px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); border-color: #0ea5e9; }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; display: inline-block; }
+  .service-card h3 { font-size: 1.25rem; margin-bottom: 10px; color: #111827; }
+  .service-card p { color: #6b7280; font-size: 0.95rem; margin-bottom: 18px; }
+  .service-card ul { color: #4b5563; font-size: 0.9rem; padding-left: 18px; }
+  .service-card li { margin-bottom: 6px; list-style: disc; }
+
+  .testimonials { background-color: #ffffff; }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .testimonial-card { background: #f9fafb; padding: 32px; border-radius: 16px; border: 1px solid #e5e7eb; }
+  .quote-icon { font-size: 2.5rem; color: #cbd5e1; margin-bottom: 16px; display: block; line-height: 1; }
+  .testimonial-card p { color: #374151; font-style: italic; margin-bottom: 20px; font-size: 1rem; }
+  .patient-info { display: flex; align-items: center; gap: 12px; }
+  .patient-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #dbeafe; }
+  .patient-name { font-weight: 700; font-size: 0.95rem; color: #111827; }
+  .patient-role { font-size: 0.85rem; color: #6b7280; }
+
+  .appointment {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #ffffff;
+  }
+  .appointment .section-header h2,
+  .appointment .section-header p { color: #ffffff; }
+  .appointment .section-tag { background: rgba(14,165,233,0.2); color: #7dd3fc; }
+  .appointment-form {
+    background: rgba(255,255,255,0.95);
+    color: #1f2937;
+    padding: 36px;
+    border-radius: 20px;
+    max-width: 620px;
+    margin: 0 auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.9rem; font-weight: 600; color: #374151; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; grid-column: 1 / -1; }
+  .form-note { font-size: 0.85rem; color: #6b7280; margin-bottom: 16px; text-align: center; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+  .contact-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact-icon { font-size: 1.75rem; margin-bottom: 6px; }
+  .contact-card h3 { font-size: 1.1rem; color: #0f766e; margin-bottom: 4px; }
+  .contact-card p, .contact-card a { color: #4b5563; font-size: 0.95rem; }
+  .contact-card a:hover { color: #0ea5e9; }
+  .hours-list { margin-top: 8px; font-size: 0.9rem; color: #6b7280; }
+  .hours-list div { margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .map-placeholder {
+    background: #e5e7eb;
+    border-radius: 16px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 40px 20px 24px;
+    border-top: 1px solid #1e293b;
+  }
+  .footer-content { display: flex; flex-direction: column; gap: 24px; align-items: center; text-align: center; }
+  .footer-logo { font-size: 1.5rem; font-weight: 800; color: #ffffff; }
+  .footer-logo span { color: #0ea5e9; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .footer-links a { color: #cbd5e1; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-links a:hover { color: #0ea5e9; }
+  .footer-copy { font-size: 0.85rem; margin-top: 16px; color: #64748b; }
+
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #111827;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 768px) {
+    .mobile-menu-btn { display: flex; }
+    .nav-links {
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      flex-direction: column;
+      padding: 24px;
+      gap: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .hero .container { grid-template-columns: 1fr; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { order: -1; }
+    .about-grid { grid-template-columns: 1fr; }
+    .doctor-card { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar container">
+      <a href="#" class="logo">Harmony<span>Clinic</span></a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-visual">
+        <div class="doctor-card">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80" alt="Dr. Sarah Chen" class="doctor-img" />
+          <h3>Dr. Sarah Chen, MD</h3>
+          <p>Board-Certified Family Physician</p>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1>Your health, <span>our priority.</span></h1>
+        <p>Personalized, compassionate care for your whole family. From routine checkups to chronic disease management, we're here to help you feel your best—close to home.</p>
+
+        <div class="hero-actions">
+          <a href="#appointment" class="btn btn-primary">Book an Appointment</a>
+          <a href="tel:5551234567" class="btn btn-outline">Call (555) 123-4567</a>
+        </div>
+
+        <div class="trust-badges">
+          <span class="badge">✓ New Patients Welcome</span>
+          <span class="badge">✓ Most Insurances Accepted</span>
+          <span class="badge">✓ Same-Day Appointments</span>
+          <span class="badge">✓ Saturday Hours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Us</span>
+        <h2>Caring for families for over 10 years</h2>
+        <p>Dr. Chen founded Harmony Family Clinic to provide unhurried, honest healthcare where patients are treated like neighbors—not numbers.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Why patients choose us</h3>
+          <p>We take the time to listen. Every appointment starts with your concerns, not just a checklist. From newborn wellness visits to geriatric care, we partner with you on prevention, diagnosis, and long-term health.</p>
+          <p>Our clinic offers on-site lab draws, minor procedures, immunizations, and coordinated referrals to specialists when you need them.</p>
+
+          <div class="about-stats">
+            <div class="stat"><strong>10+</strong><span>Years Experience</span></div>
+            <div class="stat"><strong>5,000+</strong><span>Patients Treated</span></div>
+            <div class="stat"><strong>5</strong><span>Days a Week</span></div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1551081976-7ed7a12b705e?auto=format&fit=crop&w=600&q=80" alt="Clinic reception area" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Services</span>
+        <h2>Comprehensive care under one roof</h2>
+        <p>Preventive and treatment services for patients of all ages.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">🩺</span>
+          <h3>General Consultation</h3>
+          <p>Annual physicals, sick visits, and ongoing health reviews tailored to your age and risk factors.</p>
+          <ul>
+            <li>Routine checkups</li>
+            <li>Acute illness care</li>
+            <li>Health screenings</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">👶</span>
+          <h3>Pediatrics</h3>
+          <p>Gentle care for infants, children, and teens, including well-child visits and immunizations.</p>
+          <ul>
+            <li>Well-child exams</li>
+            <li>Vaccinations</li>
+            <li>Developmental checks</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">👩‍⚕️</span>
+          <h3>Women's Health</h3>
+          <p>Supportive care through every life stage, from reproductive health to menopause management.</p>
+          <ul>
+            <li>Annual exams</li>
+            <li>Contraception counseling</li>
+            <li>Menopause support</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">❤️</span>
+          <h3>Chronic Disease Management</h3>
+          <p>Long-term plans for diabetes, hypertension, asthma, and other ongoing conditions.</p>
+          <ul>
+            <li>Diabetes care</li>
+            <li>Blood pressure management</li>
+            <li>Asthma / COPD</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">💉</span>
+          <h3>Preventive Care</h3>
+          <p>Catch issues early with screenings, wellness counseling, and personalized prevention plans.</p>
+          <ul>
+            <li>Cancer screenings</li>
+            <li>Cholesterol checks</li>
+            <li>Lifestyle counseling</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🔧</span>
+          <h3>Minor Procedures</h3>
+          <p>Quick in-office procedures so you don't need a separate specialist visit for small issues.</p>
+          <ul>
+            <li>Sutures / wound care</li>
+            <li>Skin lesion removal</li>
+            <li>Joint injections</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Patient Stories</span>
+        <h2>What our patients say</h2>
+        <p>Real reviews from real families in our community.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <span class="quote-icon">“</span>
+          <p>Dr. Chen is incredibly thorough and never rushes. She explained my bloodwork in plain language and actually listened to my concerns.</p>
+          <div class="patient-info">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Maria" class="patient-img" />
+            <div>
+              <div class="patient-name">Maria L.</div>
+              <div class="patient-role">Patient since 2018</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="quote-icon">“</span>
+          <p>We bring both kids here for their checkups. The staff is kind, appointments start on time, and the office is spotless.</p>
+          <div class="patient-info">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="James" class="patient-img" />
+            <div>
+              <div class="patient-name">James T.</div>
+              <div class="patient-role">Father of two</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="quote-icon">“</span>
+          <p>I was nervous about my hypertension diagnosis, but Dr. Chen made a clear plan and followed up personally. I feel so much better now.</p>
+          <div class="patient-info">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Robert" class="patient-img" />
+            <div>
+              <div class="patient-name">Robert K.</div>
+              <div class="patient-role">Patient since 2021</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="appointment" id="appointment">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Schedule Your Visit</span>
+        <h2>Book your appointment today</h2>
+        <p>New patients are always welcome.</p>
+      </div>
+
+      <form class="appointment-form" id="appointmentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="(555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Reason for Visit</label>
+            <select id="service" required>
+              <option value="">Select a service</option>
+              <option>General Consultation</option>
+              <option>Pediatrics</option>
+              <option>Women's Health</option>
+              <option>Chronic Disease Management</option>
+              <option>Preventive Care / Screening</option>
+              <option>Minor Procedure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Additional Notes</label>
+            <textarea id="message" placeholder="Anything we should know before your visit?"></textarea>
+          </div>
+        </div>
+
+        <p class="form-note">We'll confirm your appointment by phone or email within 24 hours.</p>
+        <button type="submit" class="btn btn-primary btn-full">Request Appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get in Touch</span>
+        <h2>Visit our clinic</h2>
+        <p>We're located in the Medical District with free parking on site.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="contact-icon">📍</span>
+          <h3>Location</h3>
+          <p>123 Wellness Blvd, Suite 200<br>Medical District, ST 12345</p>
+          <p>Free parking available in the lot behind the building.</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">📞</span>
+          <h3>Phone</h3>
+          <p><a href="tel:5551234567">(555) 123-4567</a></p>
+          <p>Urgent after-hours? Call our answering service at the same number.</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">✉️</span>
+          <h3>Email</h3>
+          <p><a href="mailto:hello@harmonyclinic.example">hello@harmonyclinic.example</a></p>
+          <p>Please allow 1–2 business days for a reply.</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon">🕒</span>
+          <h3>Office Hours</h3>
+          <div class="hours-list">
+            <div><span>Mon – Fri</span><span>9:00 AM – 6:00 PM</span></div>
+            <div><span>Saturday</span><span>9:00 AM – 2:00 PM</span></div>
+            <div><span>Sunday</span><span>Closed</span></div>
+          </div>
+        </div>
+
+        <div class="contact-card" style="grid-column: 1 / -1;">
+          <span class="contact-icon">🗺️</span>
+          <h3>Find Us on the Map</h3>
+          <div class="map-placeholder">Interactive map goes here — embed Google Maps or Apple Maps in production.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">Harmony<span>Clinic</span></div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#appointment">Book Appointment</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-copy">
+          &copy; 2026 Harmony Family Clinic. Demo website for promotional purposes.<br>
+          Replace placeholder images, phone numbers, and email before launch.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast">Appointment request sent! We'll confirm shortly.</div>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const links = document.getElementById('navLinks');
+
+    btn.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const form = document.getElementById('appointmentForm');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+
+      submitBtn.textContent = 'Sending…';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        form.reset();
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+      }, 1200);
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    function highlightNav() {
+      const scrollY = window.pageYOffset;
+      let current = null;
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        if (scrollY >= sectionTop && scrollY < sectionBottom) {
+          current = section.getAttribute('id');
+        }
+      });
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+      });
+    }
+
+    window.addEventListener('scroll', highlightNav);
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .nav-links a.active { color: #0ea5e9; }
+      .nav-links a.active::after { content: ''; display: block; height: 2px; background: #0ea5e9; border-radius: 2px; margin-top: 4px; }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
